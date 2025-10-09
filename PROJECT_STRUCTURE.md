@@ -5,9 +5,9 @@ This document describes the structure and organization of the ABP Red Hat Data G
 ## Directory Structure
 
 ```
-Abp.RedHatDataGrid/
+Volo.Volo.Abp.Caching.RedHatDataGrid/
 ├── RedHatDataGrid/                          # Main module source code
-│   ├── Abp.Caching.RedHatDataGrid.csproj   # Project file with NuGet metadata
+│   ├── Volo.Abp.Caching.RedHatDataGrid.csproj   # Project file with NuGet metadata
 │   ├── AbpRedHatDataGridModule.cs          # ABP module definition
 │   ├── IRedHatDataGridCacheClient.cs       # Cache client interface
 │   ├── RedHatDataGridCacheClient.cs        # REST API client implementation
@@ -32,7 +32,7 @@ Abp.RedHatDataGrid/
 ├── CONTRIBUTING.md                         # Contribution guidelines
 ├── QUICK_REFERENCE.md                      # Quick reference guide
 ├── .gitignore                              # Git ignore rules
-├── Abp.RedHatDataGrid.abpsln              # ABP Studio solution file
+├── Volo.Volo.Abp.Caching.RedHatDataGrid.abpsln              # ABP Studio solution file
 ├── build.sh                                # Linux/macOS build script
 ├── build.ps1                               # Windows build script
 ├── publish.sh                              # Linux/macOS publish script

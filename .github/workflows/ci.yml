@@ -32,13 +32,13 @@ jobs:
       run: dotnet --info
 
     - name: Restore dependencies
-      run: dotnet restore RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj
+      run: dotnet restore RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj
 
     - name: Build
-      run: dotnet build RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
+      run: dotnet build RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
 
     - name: Test
-      run: dotnet test RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage"
+      run: dotnet test RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage"
       continue-on-error: true  # Continue even if tests fail (since test project may not exist yet)
 
     - name: Upload coverage reports to Codecov
@@ -65,13 +65,13 @@ jobs:
         dotnet-version: '8.0.x'
 
     - name: Restore dependencies
-      run: dotnet restore RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj
+      run: dotnet restore RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj
 
     - name: Build
-      run: dotnet build RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
+      run: dotnet build RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
 
     - name: Run code analysis
-      run: dotnet format RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --verify-no-changes --verbosity diagnostic
+      run: dotnet format RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --verify-no-changes --verbosity diagnostic
       continue-on-error: true
 
   package:
@@ -92,13 +92,13 @@ jobs:
         dotnet-version: '8.0.x'
 
     - name: Restore dependencies
-      run: dotnet restore RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj
+      run: dotnet restore RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj
 
     - name: Build
-      run: dotnet build RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
+      run: dotnet build RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
 
     - name: Pack
-      run: dotnet pack RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-build --output ./artifacts
+      run: dotnet pack RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-build --output ./artifacts
 
     - name: Upload NuGet package artifact
       uses: actions/upload-artifact@v4
@@ -146,13 +146,13 @@ jobs:
         echo "Data Grid connection verified!"
 
     - name: Restore dependencies
-      run: dotnet restore RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj
+      run: dotnet restore RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj
 
     - name: Build
-      run: dotnet build RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
+      run: dotnet build RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
 
     - name: Run integration tests
-      run: dotnet test RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-build --filter "Category=Integration"
+      run: dotnet test RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-build --filter "Category=Integration"
       continue-on-error: true
       env:
         RedHatDataGrid__BaseUrl: http://localhost:11222

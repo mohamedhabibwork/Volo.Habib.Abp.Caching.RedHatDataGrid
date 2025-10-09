@@ -7,7 +7,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$PackageFile = Get-ChildItem -Filter "Abp.Caching.RedHatDataGrid.*.nupkg" | Select-Object -First 1
+$PackageFile = Get-ChildItem -Filter "Volo.Abp.Caching.RedHatDataGrid.*.nupkg" | Select-Object -First 1
 
 if (-not $PackageFile) {
     Write-Host "Error: NuGet package not found. Run .\build.ps1 first." -ForegroundColor Red
@@ -38,7 +38,7 @@ Write-Host "Published successfully!" -ForegroundColor Green
 Write-Host "==================================" -ForegroundColor Green
 Write-Host ""
 Write-Host "Package will be available at:" -ForegroundColor Cyan
-Write-Host "https://www.nuget.org/packages/Abp.Caching.RedHatDataGrid" -ForegroundColor White
+Write-Host "https://www.nuget.org/packages/Volo.Abp.Caching.RedHatDataGrid" -ForegroundColor White
 Write-Host ""
 Write-Host "Note: It may take a few minutes for the package to appear in NuGet search." -ForegroundColor Yellow
 

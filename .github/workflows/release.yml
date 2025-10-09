@@ -39,20 +39,20 @@ jobs:
 
     - name: Update version in project file
       run: |
-        sed -i "s/<Version>.*<\/Version>/<Version>${{ steps.get_version.outputs.VERSION }}<\/Version>/" RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj
+        sed -i "s/<Version>.*<\/Version>/<Version>${{ steps.get_version.outputs.VERSION }}<\/Version>/" RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj
 
     - name: Restore dependencies
-      run: dotnet restore RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj
+      run: dotnet restore RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj
 
     - name: Build
-      run: dotnet build RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
+      run: dotnet build RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
 
     - name: Run tests
-      run: dotnet test RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-build --verbosity normal
+      run: dotnet test RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-build --verbosity normal
       continue-on-error: true
 
     - name: Pack
-      run: dotnet pack RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-build --output ./artifacts -p:PackageVersion=${{ steps.get_version.outputs.VERSION }}
+      run: dotnet pack RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-build --output ./artifacts -p:PackageVersion=${{ steps.get_version.outputs.VERSION }}
 
     - name: List package contents
       run: ls -lh ./artifacts/

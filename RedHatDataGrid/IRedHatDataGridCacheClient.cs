@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Volo.Abp.Caching.RedHatDataGrid;
+namespace Volo.Volo.Abp.Caching.RedHatDataGrid;
 
 /// <summary>
 /// Interface for Red Hat Data Grid cache operations

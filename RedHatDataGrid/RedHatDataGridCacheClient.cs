@@ -10,7 +10,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Volo.Abp.DependencyInjection;
 
-namespace Volo.Abp.Caching.RedHatDataGrid;
+namespace Volo.Volo.Abp.Caching.RedHatDataGrid;
 
 /// <summary>
 /// Red Hat Data Grid cache client implementation using REST API v2
@@ -23,6 +23,12 @@ public class RedHatDataGridCacheClient : IRedHatDataGridCacheClient, ITransientD
     private readonly ILogger<RedHatDataGridCacheClient> _logger;
     private const string RestApiPrefix = "/rest/v2/caches";
 
+    /// <summary>
+    /// Initializes a new instance of the RedHatDataGridCacheClient class
+    /// </summary>
+    /// <param name="httpClientFactory">The HTTP client factory</param>
+    /// <param name="options">Configuration options</param>
+    /// <param name="logger">Logger instance</param>
     public RedHatDataGridCacheClient(
         IHttpClientFactory httpClientFactory,
         IOptions<RedHatDataGridOptions> options,
@@ -43,6 +49,13 @@ public class RedHatDataGridCacheClient : IRedHatDataGridCacheClient, ITransientD
         // Authentication is handled by HttpClientHandler in the module configuration
     }
 
+    /// <summary>
+    /// Gets a cache entry by key
+    /// </summary>
+    /// <param name="cacheName">The name of the cache</param>
+    /// <param name="key">The cache key</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>The cached value or null if not found</returns>
     public async Task<byte[]?> GetAsync(string cacheName, string key, CancellationToken cancellationToken = default)
     {
         try
@@ -69,6 +82,14 @@ public class RedHatDataGridCacheClient : IRedHatDataGridCacheClient, ITransientD
         }
     }
 
+    /// <summary>
+    /// Sets a cache entry
+    /// </summary>
+    /// <param name="cacheName">The name of the cache</param>
+    /// <param name="key">The cache key</param>
+    /// <param name="value">The value to cache</param>
+    /// <param name="timeToLive">Optional time-to-live for the entry</param>
+    /// <param name="cancellationToken">Cancellation token</param>
     public async Task SetAsync(
         string cacheName, 
         string key, 
@@ -108,6 +129,13 @@ public class RedHatDataGridCacheClient : IRedHatDataGridCacheClient, ITransientD
         }
     }
 
+    /// <summary>
+    /// Removes a cache entry
+    /// </summary>
+    /// <param name="cacheName">The name of the cache</param>
+    /// <param name="key">The cache key</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>True if the entry was removed, false if not found</returns>
     public async Task<bool> RemoveAsync(string cacheName, string key, CancellationToken cancellationToken = default)
     {
         try
@@ -133,6 +161,13 @@ public class RedHatDataGridCacheClient : IRedHatDataGridCacheClient, ITransientD
         }
     }
 
+    /// <summary>
+    /// Checks if a cache entry exists
+    /// </summary>
+    /// <param name="cacheName">The name of the cache</param>
+    /// <param name="key">The cache key</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>True if the entry exists, false otherwise</returns>
     public async Task<bool> ExistsAsync(string cacheName, string key, CancellationToken cancellationToken = default)
     {
         try
@@ -152,6 +187,13 @@ public class RedHatDataGridCacheClient : IRedHatDataGridCacheClient, ITransientD
         }
     }
 
+    /// <summary>
+    /// Creates a new cache
+    /// </summary>
+    /// <param name="cacheName">The name of the cache to create</param>
+    /// <param name="templateName">Optional template name for cache configuration</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>True if the cache was created successfully</returns>
     public async Task<bool> CreateCacheAsync(
         string cacheName, 
         string? templateName = null, 
@@ -219,6 +261,12 @@ public class RedHatDataGridCacheClient : IRedHatDataGridCacheClient, ITransientD
         }
     }
 
+    /// <summary>
+    /// Checks if a cache exists
+    /// </summary>
+    /// <param name="cacheName">The name of the cache</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>True if the cache exists, false otherwise</returns>
     public async Task<bool> CacheExistsAsync(string cacheName, CancellationToken cancellationToken = default)
     {
         try
@@ -238,6 +286,11 @@ public class RedHatDataGridCacheClient : IRedHatDataGridCacheClient, ITransientD
         }
     }
 
+    /// <summary>
+    /// Clears all entries from a cache
+    /// </summary>
+    /// <param name="cacheName">The name of the cache</param>
+    /// <param name="cancellationToken">Cancellation token</param>
     public async Task ClearCacheAsync(string cacheName, CancellationToken cancellationToken = default)
     {
         try
@@ -256,6 +309,12 @@ public class RedHatDataGridCacheClient : IRedHatDataGridCacheClient, ITransientD
         }
     }
 
+    /// <summary>
+    /// Gets cache size (number of entries)
+    /// </summary>
+    /// <param name="cacheName">The name of the cache</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>The number of entries in the cache</returns>
     public async Task<long> GetCacheSizeAsync(string cacheName, CancellationToken cancellationToken = default)
     {
         try
@@ -276,6 +335,12 @@ public class RedHatDataGridCacheClient : IRedHatDataGridCacheClient, ITransientD
         }
     }
 
+    /// <summary>
+    /// Gets cache statistics
+    /// </summary>
+    /// <param name="cacheName">The name of the cache</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>Cache statistics as JSON string</returns>
     public async Task<string?> GetCacheStatisticsAsync(string cacheName, CancellationToken cancellationToken = default)
     {
         try
@@ -294,6 +359,11 @@ public class RedHatDataGridCacheClient : IRedHatDataGridCacheClient, ITransientD
         }
     }
 
+    /// <summary>
+    /// Health check - verifies connectivity to Data Grid
+    /// </summary>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>True if Data Grid is accessible, false otherwise</returns>
     public async Task<bool> HealthCheckAsync(CancellationToken cancellationToken = default)
     {
         try

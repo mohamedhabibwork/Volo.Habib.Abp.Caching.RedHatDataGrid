@@ -5,7 +5,7 @@
 set -e
 
 echo "=================================="
-echo "Building Abp.Caching.RedHatDataGrid"
+echo "Building Volo.Abp.Caching.RedHatDataGrid"
 echo "=================================="
 
 # Clean previous builds
@@ -15,25 +15,25 @@ rm -rf *.nupkg *.snupkg
 
 # Restore dependencies
 echo "Restoring dependencies..."
-dotnet restore RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj
+dotnet restore RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj
 
 # Build
 echo "Building project..."
-dotnet build RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj \
+dotnet build RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj \
     --configuration Release \
     --no-restore
 
 # Run tests (if test project exists)
 if [ -d "tests" ]; then
     echo "Running tests..."
-    dotnet test tests/Abp.Caching.RedHatDataGrid.Tests.csproj \
+    dotnet test tests/Volo.Abp.Caching.RedHatDataGrid.Tests.csproj \
         --configuration Release \
         --no-build
 fi
 
 # Pack
 echo "Creating NuGet package..."
-dotnet pack RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj \
+dotnet pack RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj \
     --configuration Release \
     --no-build \
     --output .
@@ -48,6 +48,6 @@ ls -lh *.nupkg
 
 echo ""
 echo "Next steps:"
-echo "1. Test the package locally: dotnet add package Abp.Caching.RedHatDataGrid --source ."
+echo "1. Test the package locally: dotnet add package Volo.Abp.Caching.RedHatDataGrid --source ."
 echo "2. Publish to NuGet: ./publish.sh <YOUR_API_KEY>"
 

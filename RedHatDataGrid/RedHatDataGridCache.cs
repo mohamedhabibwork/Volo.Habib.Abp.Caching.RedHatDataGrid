@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Volo.Abp.DependencyInjection;
 
-namespace Volo.Abp.Caching.RedHatDataGrid;
+namespace Volo.Volo.Abp.Caching.RedHatDataGrid;
 
 /// <summary>
 /// IDistributedCache implementation for Red Hat Data Grid
@@ -18,6 +18,12 @@ public class RedHatDataGridCache : IDistributedCache, ISingletonDependency
     private readonly RedHatDataGridOptions _options;
     private readonly ILogger<RedHatDataGridCache> _logger;
 
+    /// <summary>
+    /// Initializes a new instance of the RedHatDataGridCache class
+    /// </summary>
+    /// <param name="cacheClient">The Red Hat Data Grid cache client</param>
+    /// <param name="options">Configuration options</param>
+    /// <param name="logger">Logger instance</param>
     public RedHatDataGridCache(
         IRedHatDataGridCacheClient cacheClient,
         IOptions<RedHatDataGridOptions> options,
@@ -28,11 +34,22 @@ public class RedHatDataGridCache : IDistributedCache, ISingletonDependency
         _logger = logger;
     }
 
+    /// <summary>
+    /// Gets a value with the given key
+    /// </summary>
+    /// <param name="key">A string identifying the requested value</param>
+    /// <returns>The located value or null</returns>
     public byte[]? Get(string key)
     {
         return GetAsync(key).ConfigureAwait(false).GetAwaiter().GetResult();
     }
 
+    /// <summary>
+    /// Gets a value with the given key asynchronously
+    /// </summary>
+    /// <param name="key">A string identifying the requested value</param>
+    /// <param name="token">Optional. The CancellationToken to use</param>
+    /// <returns>The located value or null</returns>
     public async Task<byte[]?> GetAsync(string key, CancellationToken token = default)
     {
         try
@@ -46,11 +63,24 @@ public class RedHatDataGridCache : IDistributedCache, ISingletonDependency
         }
     }
 
+    /// <summary>
+    /// Sets a value with the given key
+    /// </summary>
+    /// <param name="key">A string identifying the requested value</param>
+    /// <param name="value">The value to set in the cache</param>
+    /// <param name="options">The cache options for the entry</param>
     public void Set(string key, byte[] value, DistributedCacheEntryOptions options)
     {
         SetAsync(key, value, options).ConfigureAwait(false).GetAwaiter().GetResult();
     }
 
+    /// <summary>
+    /// Sets a value with the given key asynchronously
+    /// </summary>
+    /// <param name="key">A string identifying the requested value</param>
+    /// <param name="value">The value to set in the cache</param>
+    /// <param name="options">The cache options for the entry</param>
+    /// <param name="token">Optional. The CancellationToken to use</param>
     public async Task SetAsync(
         string key, 
         byte[] value, 
@@ -69,11 +99,20 @@ public class RedHatDataGridCache : IDistributedCache, ISingletonDependency
         }
     }
 
+    /// <summary>
+    /// Refreshes a value in the cache based on its key, resetting its sliding expiration timeout (if any)
+    /// </summary>
+    /// <param name="key">A string identifying the requested value</param>
     public void Refresh(string key)
     {
         RefreshAsync(key).ConfigureAwait(false).GetAwaiter().GetResult();
     }
 
+    /// <summary>
+    /// Refreshes a value in the cache based on its key asynchronously, resetting its sliding expiration timeout (if any)
+    /// </summary>
+    /// <param name="key">A string identifying the requested value</param>
+    /// <param name="token">Optional. The CancellationToken to use</param>
     public async Task RefreshAsync(string key, CancellationToken token = default)
     {
         try
@@ -98,11 +137,20 @@ public class RedHatDataGridCache : IDistributedCache, ISingletonDependency
         }
     }
 
+    /// <summary>
+    /// Removes the value with the given key
+    /// </summary>
+    /// <param name="key">A string identifying the requested value</param>
     public void Remove(string key)
     {
         RemoveAsync(key).ConfigureAwait(false).GetAwaiter().GetResult();
     }
 
+    /// <summary>
+    /// Removes the value with the given key asynchronously
+    /// </summary>
+    /// <param name="key">A string identifying the requested value</param>
+    /// <param name="token">Optional. The CancellationToken to use</param>
     public async Task RemoveAsync(string key, CancellationToken token = default)
     {
         try

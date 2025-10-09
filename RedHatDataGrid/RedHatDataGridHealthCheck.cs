@@ -5,7 +5,7 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace Volo.Abp.Caching.RedHatDataGrid;
+namespace Volo.Volo.Abp.Caching.RedHatDataGrid;
 
 /// <summary>
 /// Health check for Red Hat Data Grid connectivity
@@ -16,6 +16,12 @@ public class RedHatDataGridHealthCheck : IHealthCheck
     private readonly RedHatDataGridOptions _options;
     private readonly ILogger<RedHatDataGridHealthCheck> _logger;
 
+    /// <summary>
+    /// Initializes a new instance of the RedHatDataGridHealthCheck class
+    /// </summary>
+    /// <param name="cacheClient">The Red Hat Data Grid cache client</param>
+    /// <param name="options">Configuration options</param>
+    /// <param name="logger">Logger instance</param>
     public RedHatDataGridHealthCheck(
         IRedHatDataGridCacheClient cacheClient,
         IOptions<RedHatDataGridOptions> options,
@@ -26,6 +32,12 @@ public class RedHatDataGridHealthCheck : IHealthCheck
         _logger = logger;
     }
 
+    /// <summary>
+    /// Performs a health check on the Red Hat Data Grid connection
+    /// </summary>
+    /// <param name="context">The health check context</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>Health check result</returns>
     public async Task<HealthCheckResult> CheckHealthAsync(
         HealthCheckContext context,
         CancellationToken cancellationToken = default)

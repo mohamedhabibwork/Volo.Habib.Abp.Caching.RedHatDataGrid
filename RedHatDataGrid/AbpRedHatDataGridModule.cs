@@ -10,7 +10,7 @@ using Polly;
 using Volo.Abp.Caching;
 using Volo.Abp.Modularity;
 
-namespace Volo.Abp.Caching.RedHatDataGrid;
+namespace Volo.Volo.Abp.Caching.RedHatDataGrid;
 
 /// <summary>
 /// ABP Module for Red Hat Data Grid integration
@@ -19,8 +19,19 @@ namespace Volo.Abp.Caching.RedHatDataGrid;
 [DependsOn(typeof(AbpCachingModule))]
 public class AbpRedHatDataGridModule : AbpModule
 {
+    /// <summary>
+    /// Configuration section name for Red Hat Data Grid settings
+    /// </summary>
     protected string ConfigurationSectionName => "RedHatDataGrid";
+    
+    /// <summary>
+    /// HttpClient name for Red Hat Data Grid connections
+    /// </summary>
     public static string CacheHttpClientName => "RedHatDataGrid";
+    
+    /// <summary>
+    /// Default cache key prefix for multi-tenancy support
+    /// </summary>
     protected string DefaultCacheKeyPrefix => "AbpApp";
     
     /// <summary>
