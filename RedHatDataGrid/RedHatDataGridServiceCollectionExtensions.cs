@@ -3,7 +3,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 
-namespace Volo.Volo.Abp.Caching.RedHatDataGrid;
+namespace Volo.Habib.Abp.Caching.RedHatDataGrid;
 
 /// <summary>
 /// Extension methods for configuring Red Hat Data Grid services

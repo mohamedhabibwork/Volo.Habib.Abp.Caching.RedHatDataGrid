@@ -2,7 +2,7 @@ using System;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Caching.Distributed;
 using Volo.Abp.Caching;
-using Volo.Volo.Abp.Caching.RedHatDataGrid;
+using Volo.Habib.Abp.Caching.RedHatDataGrid;
 using Volo.Abp.DependencyInjection;
 
 namespace Samples;

@@ -10,7 +10,7 @@ using Polly;
 using Volo.Abp.Caching;
 using Volo.Abp.Modularity;
 
-namespace Volo.Volo.Abp.Caching.RedHatDataGrid;
+namespace Volo.Habib.Abp.Caching.RedHatDataGrid;
 
 /// <summary>
 /// ABP Module for Red Hat Data Grid integration

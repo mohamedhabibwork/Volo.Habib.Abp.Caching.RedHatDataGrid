@@ -50,7 +50,7 @@ The ABP Red Hat Data Grid Caching module is now fully configured with comprehens
 ## 📦 Package Information
 
 ### **Package Details**
-- **Package ID:** `Volo.Abp.Caching.RedHatDataGrid`
+- **Package ID:** `Habib.Abp.Caching.RedHatDataGrid`
 - **Version:** 1.0.0
 - **Target Frameworks:** net6.0, net7.0, net8.0, net9.0
 - **Package Size:** ~87KB

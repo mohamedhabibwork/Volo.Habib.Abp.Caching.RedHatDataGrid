@@ -13,13 +13,13 @@ This guide will walk you through setting up and using the ABP Red Hat Data Grid 
 Add the NuGet package to your project:
 
 ```bash
-dotnet add package Volo.Abp.Caching.RedHatDataGrid
+dotnet add package Habib.Abp.Caching.RedHatDataGrid
 ```
 
 Or add it to your `.csproj` file:
 
 ```xml
-<PackageReference Include="Volo.Abp.Caching.RedHatDataGrid" Version="1.0.0" />
+<PackageReference Include="Habib.Abp.Caching.RedHatDataGrid" Version="1.0.0" />
 ```
 
 ## Step 2: Add Module Dependency
@@ -27,7 +27,7 @@ Or add it to your `.csproj` file:
 In your ABP module class, add the `AbpRedHatDataGridModule` dependency:
 
 ```csharp
-using Volo.Volo.Abp.Caching.RedHatDataGrid;
+using Volo.Habib.Abp.Caching.RedHatDataGrid;
 using Volo.Abp.Modularity;
 
 [DependsOn(
@@ -429,7 +429,7 @@ If you encounter issues:
 1. Check the [Troubleshooting](#troubleshooting) section
 2. Review application logs
 3. Check Data Grid logs: `docker logs <container-id>`
-4. Open an issue on [GitHub](https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid/issues)
+4. Open an issue on [GitHub](https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid/issues)
 
 ---
 

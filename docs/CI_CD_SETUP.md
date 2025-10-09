@@ -58,7 +58,7 @@ The NuGet package contains binaries for all four target frameworks, and the appr
 
 **Badge:**
 ```markdown
-[![CI](https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid/workflows/CI/badge.svg)](https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid/actions/workflows/ci.yml)
+[![CI](https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid/workflows/CI/badge.svg)](https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid/actions/workflows/ci.yml)
 ```
 
 ### 2. Release Workflow (`release.yml`)
@@ -99,7 +99,7 @@ The NuGet package contains binaries for all four target frameworks, and the appr
 
 **Badge:**
 ```markdown
-[![Release](https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid/workflows/Release/badge.svg)](https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid/actions/workflows/release.yml)
+[![Release](https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid/workflows/Release/badge.svg)](https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid/actions/workflows/release.yml)
 ```
 
 ### 3. CodeQL Workflow (`codeql.yml`)
@@ -120,7 +120,7 @@ The NuGet package contains binaries for all four target frameworks, and the appr
 
 **Badge:**
 ```markdown
-[![CodeQL](https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid/workflows/CodeQL/badge.svg)](https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid/actions/workflows/codeql.yml)
+[![CodeQL](https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid/workflows/CodeQL/badge.svg)](https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid/actions/workflows/codeql.yml)
 ```
 
 ### 4. Stale Bot Workflow (`stale.yml`)
@@ -151,8 +151,8 @@ The NuGet package contains binaries for all four target frameworks, and the appr
 ### Step 1: Fork or Clone
 
 ```bash
-git clone https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid.git
-cd Volo.Volo.Abp.Caching.RedHatDataGrid
+git clone https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid.git
+cd Volo.Habib.Abp.Caching.RedHatDataGrid
 ```
 
 ### Step 2: Configure GitHub Secrets
@@ -195,7 +195,7 @@ Recommended settings for `main` branch:
 In `README.md`, replace `yourusername` with your actual GitHub username:
 
 ```markdown
-[![CI](https://github.com/YOUR_USERNAME/Volo.Volo.Abp.Caching.RedHatDataGrid/workflows/CI/badge.svg)](https://github.com/YOUR_USERNAME/Volo.Volo.Abp.Caching.RedHatDataGrid/actions/workflows/ci.yml)
+[![CI](https://github.com/YOUR_USERNAME/Volo.Habib.Abp.Caching.RedHatDataGrid/workflows/CI/badge.svg)](https://github.com/YOUR_USERNAME/Volo.Habib.Abp.Caching.RedHatDataGrid/actions/workflows/ci.yml)
 ```
 
 ## Local Development
@@ -203,19 +203,19 @@ In `README.md`, replace `yourusername` with your actual GitHub username:
 ### Build for All Frameworks
 
 ```bash
-dotnet build RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release
+dotnet build RedHatDataGrid/Habib.Abp.Caching.RedHatDataGrid.csproj --configuration Release
 ```
 
 ### Build for Specific Framework
 
 ```bash
-dotnet build RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj -f net8.0
+dotnet build RedHatDataGrid/Habib.Abp.Caching.RedHatDataGrid.csproj -f net8.0
 ```
 
 ### Create NuGet Package
 
 ```bash
-dotnet pack RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release --output ./artifacts
+dotnet pack RedHatDataGrid/Habib.Abp.Caching.RedHatDataGrid.csproj --configuration Release --output ./artifacts
 ```
 
 ### Test with Integration Tests

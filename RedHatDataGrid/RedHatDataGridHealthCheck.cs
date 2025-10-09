@@ -5,7 +5,7 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-namespace Volo.Volo.Abp.Caching.RedHatDataGrid;
+namespace Volo.Habib.Abp.Caching.RedHatDataGrid;
 
 /// <summary>
 /// Health check for Red Hat Data Grid connectivity

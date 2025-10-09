@@ -3,7 +3,7 @@
 ## Installation
 
 ```bash
-dotnet add package Volo.Abp.Caching.RedHatDataGrid
+dotnet add package Habib.Abp.Caching.RedHatDataGrid
 ```
 
 ## Module Setup
@@ -205,7 +205,7 @@ docker logs <container-id>
 {
   "Logging": {
     "LogLevel": {
-      "Volo.Volo.Abp.Caching.RedHatDataGrid": "Debug"
+      "Volo.Habib.Abp.Caching.RedHatDataGrid": "Debug"
     }
   }
 }
@@ -224,7 +224,7 @@ RedHatDataGrid__Password=secret
 - 📖 [Full Documentation](README.md)
 - 🚀 [Getting Started](docs/GETTING_STARTED.md)
 - 💡 [Usage Examples](samples/UsageExamples.cs)
-- 🐛 [Report Issues](https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid/issues)
+- 🐛 [Report Issues](https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid/issues)
 
 ## External Resources
 

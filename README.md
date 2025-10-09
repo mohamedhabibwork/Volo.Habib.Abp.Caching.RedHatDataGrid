@@ -1,9 +1,9 @@
 # ABP Framework - Red Hat Data Grid Caching Module
 
-[![NuGet](https://img.shields.io/nuget/v/Volo.Abp.Caching.RedHatDataGrid.svg)](https://www.nuget.org/packages/Volo.Abp.Caching.RedHatDataGrid/)
-[![NuGet Downloads](https://img.shields.io/nuget/dt/Volo.Abp.Caching.RedHatDataGrid.svg)](https://www.nuget.org/packages/Volo.Abp.Caching.RedHatDataGrid/)
+[![NuGet](https://img.shields.io/nuget/v/Habib.Abp.Caching.RedHatDataGrid.svg)](https://www.nuget.org/packages/Habib.Abp.Caching.RedHatDataGrid/)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/Habib.Abp.Caching.RedHatDataGrid.svg)](https://www.nuget.org/packages/Habib.Abp.Caching.RedHatDataGrid/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![CI](https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid/workflows/CI/badge.svg)](https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid/actions/workflows/ci.yml)
+[![CI](https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid/workflows/CI/badge.svg)](https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid/actions/workflows/ci.yml)
 [![.NET](https://img.shields.io/badge/.NET-6%20%7C%207%20%7C%208%20%7C%209-512BD4)](https://dotnet.microsoft.com/)
 
 A production-ready distributed caching module for ABP Framework that integrates with Red Hat Data Grid (Infinispan). This module provides seamless integration with ABP's `IDistributedCache` interface, supporting both standard and typed caching with automatic serialization, retry policies, and health checks.
@@ -28,13 +28,13 @@ A production-ready distributed caching module for ABP Framework that integrates 
 Install the NuGet package:
 
 ```bash
-dotnet add package Volo.Abp.Caching.RedHatDataGrid
+dotnet add package Habib.Abp.Caching.RedHatDataGrid
 ```
 
 Or using Package Manager Console:
 
 ```powershell
-Install-Package Volo.Abp.Caching.RedHatDataGrid
+Install-Package Habib.Abp.Caching.RedHatDataGrid
 ```
 
 ## Quick Start
@@ -44,7 +44,7 @@ Install-Package Volo.Abp.Caching.RedHatDataGrid
 Add `AbpRedHatDataGridModule` to your module's dependencies:
 
 ```csharp
-using Volo.Volo.Abp.Caching.RedHatDataGrid;
+using Volo.Habib.Abp.Caching.RedHatDataGrid;
 
 [DependsOn(
     typeof(AbpRedHatDataGridModule)
@@ -529,8 +529,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Support
 
 - **Documentation**: [Full Documentation](docs/README.md)
-- **Issues**: [GitHub Issues](https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid/discussions)
+- **Issues**: [GitHub Issues](https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid/discussions)
 
 ## Related Links
 

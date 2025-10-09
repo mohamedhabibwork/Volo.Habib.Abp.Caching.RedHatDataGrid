@@ -1,6 +1,6 @@
 using System;
 
-namespace Volo.Volo.Abp.Caching.RedHatDataGrid;
+namespace Volo.Habib.Abp.Caching.RedHatDataGrid;
 
 /// <summary>
 /// Configuration options for Red Hat Data Grid integration

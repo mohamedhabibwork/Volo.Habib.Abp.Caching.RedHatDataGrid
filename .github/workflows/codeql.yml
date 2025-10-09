@@ -38,10 +38,10 @@ jobs:
         languages: ${{ matrix.language }}
 
     - name: Restore dependencies
-      run: dotnet restore RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj
+      run: dotnet restore RedHatDataGrid/Habib.Abp.Caching.RedHatDataGrid.csproj
 
     - name: Build
-      run: dotnet build RedHatDataGrid/Volo.Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
+      run: dotnet build RedHatDataGrid/Habib.Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@v3

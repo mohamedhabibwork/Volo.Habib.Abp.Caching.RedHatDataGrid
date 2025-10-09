@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Volo.Abp.DependencyInjection;
 
-namespace Volo.Volo.Abp.Caching.RedHatDataGrid;
+namespace Volo.Habib.Abp.Caching.RedHatDataGrid;
 
 /// <summary>
 /// IDistributedCache implementation for Red Hat Data Grid

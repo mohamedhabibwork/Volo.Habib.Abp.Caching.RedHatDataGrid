@@ -57,8 +57,8 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 1. **Clone the repository:**
 
 ```bash
-git clone https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid.git
-cd Volo.Volo.Abp.Caching.RedHatDataGrid
+git clone https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid.git
+cd Volo.Habib.Abp.Caching.RedHatDataGrid
 ```
 
 2. **Restore dependencies:**
@@ -114,7 +114,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Volo.Abp.DependencyInjection;
 
-namespace Volo.Volo.Abp.Caching.RedHatDataGrid;
+namespace Volo.Habib.Abp.Caching.RedHatDataGrid;
 
 /// <summary>
 /// Description of what this class does

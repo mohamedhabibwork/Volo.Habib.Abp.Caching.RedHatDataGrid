@@ -14,7 +14,7 @@ if [ -z "$1" ]; then
 fi
 
 API_KEY=$1
-PACKAGE_FILE=$(ls Volo.Abp.Caching.RedHatDataGrid.*.nupkg | head -1)
+PACKAGE_FILE=$(ls Habib.Abp.Caching.RedHatDataGrid.*.nupkg | head -1)
 
 if [ -z "$PACKAGE_FILE" ]; then
     echo "Error: NuGet package not found. Run ./build.sh first."
@@ -46,7 +46,7 @@ echo "Published successfully!"
 echo "=================================="
 echo ""
 echo "Package will be available at:"
-echo "https://www.nuget.org/packages/Volo.Abp.Caching.RedHatDataGrid"
+echo "https://www.nuget.org/packages/Habib.Abp.Caching.RedHatDataGrid"
 echo ""
 echo "Note: It may take a few minutes for the package to appear in NuGet search."
 

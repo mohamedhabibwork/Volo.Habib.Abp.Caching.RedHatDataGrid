@@ -6,23 +6,27 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <RootNamespace>Volo.Volo.Abp.Caching.RedHatDataGrid</RootNamespace>
+    <RootNamespace>Habib.Abp.Caching.RedHatDataGrid</RootNamespace>
     
     <!-- NuGet Package Properties -->
-    <PackageId>Volo.Abp.Caching.RedHatDataGrid</PackageId>
+    <PackageId>Habib.Abp.Caching.RedHatDataGrid</PackageId>
     <Version>1.0.0</Version>
-    <Authors>Your Name</Authors>
-    <Company>Your Company</Company>
+    <Authors>Mohamed Habib</Authors>
+    <Company>Mohamed Habib</Company>
     <Product>ABP Framework - Red Hat Data Grid Caching</Product>
     <Description>Distributed caching module for ABP Framework using Red Hat Data Grid (Infinispan). Provides seamless integration with ABP's IDistributedCache interface, supporting both standard and typed caching with automatic serialization, retry policies, and health checks.</Description>
     <PackageTags>abp;aspnetcore;caching;distributed-cache;redis;infinispan;datagrid;redhat;microservices;aspnet-core</PackageTags>
-    <PackageProjectUrl>https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/mohamedhabibwork/Volo.Volo.Abp.Caching.RedHatDataGrid</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/mohamedhabibwork/Volo.Habib.Abp.Caching.RedHatDataGrid</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <!-- <PackageIcon>icon.png</PackageIcon> -->
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageReleaseNotes>
+      Version 1.1.0:
+      - Bug fixes and improvements
+      - Updated dependencies
+      
       Version 1.0.0:
       - Initial release
       - Full IDistributedCache implementation
@@ -63,7 +67,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="Volo.Abp.Caching.RedHatDataGrid.Tests" />
+    <InternalsVisibleTo Include="Habib.Abp.Caching.RedHatDataGrid.Tests" />
   </ItemGroup>
 
 </Project>
