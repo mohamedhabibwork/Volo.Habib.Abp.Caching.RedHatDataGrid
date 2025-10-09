@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # Red Hat Data Grid (Infinispan) Server
+  datagrid:
+    image: quay.io/infinispan/server:15.2
+    container_name: dev-datagrid
+    ports:
+      - "11222:11222"  # REST/HTTP endpoint
+      - "11223:11223"  # Hot Rod endpoint
+    environment:
+      # Admin user credentials
+      - USER=admin
+      - PASS=password
+      # Enable statistics for monitoring
+      - JAVA_OPTS=-Dinfinispan.server.statistics=true
+    volumes:
+      # Persist data (optional)
+      - datagrid-data:/opt/infinispan/server/data
+      # Custom configuration (optional)
+      # - ./infinispan-config.xml:/opt/infinispan/server/conf/infinispan.xml
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11222/rest/v2/server"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  datagrid-data:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge
+

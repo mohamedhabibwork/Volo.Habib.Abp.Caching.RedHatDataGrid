@@ -1,0 +1,52 @@
+# Package Icon
+
+To complete the NuGet package, add a package icon named `icon.png` to this directory.
+
+## Requirements
+
+- **Format:** PNG
+- **Size:** 128x128 pixels (recommended) or 64x64 pixels minimum
+- **Background:** Transparent or white
+- **Content:** Should represent the project (e.g., ABP + Data Grid/Cache icon)
+
+## Suggestions
+
+1. Create a simple icon combining:
+   - ABP Framework logo elements
+   - Cache/Data Grid symbol (e.g., database/grid icon)
+   - Red Hat branding (optional, if allowed)
+
+2. Use a design tool:
+   - Figma
+   - Adobe Illustrator
+   - Canva
+   - GIMP
+
+3. Or use a simple placeholder:
+   - Generic cache icon
+   - Database icon
+   - Grid icon
+
+## Alternative
+
+If you don't have an icon ready, you can:
+
+1. Remove the icon reference from `.csproj`:
+   ```xml
+   <!-- Comment out or remove this line -->
+   <!-- <PackageIcon>icon.png</PackageIcon> -->
+   ```
+
+2. Use NuGet's default icon (NuGet will use a default if none provided)
+
+## Adding the Icon
+
+Once you have your `icon.png`:
+
+1. Place it in the project root directory
+2. Ensure it's referenced in the `.csproj` file:
+   ```xml
+   <None Include="../icon.png" Pack="true" PackagePath="/" />
+   ```
+3. Rebuild the package: `./build.sh` or `./build.ps1`
+

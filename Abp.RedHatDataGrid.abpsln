@@ -1,0 +1,11 @@
+{
+  "id": "0bcb10a3-1c6c-4120-a4e4-378602fa9813",
+  "template": "empty",
+  "options": {
+    "httpRequests": {
+      "ignoredUrls": [
+        "^/metrics$"
+      ]
+    }
+  }
+}

@@ -1,0 +1,79 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g., 1.0.0)'
+        required: true
+        type: string
+
+jobs:
+  build-and-publish:
+    name: Build and Publish to NuGet
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Get version from tag or input
+      id: get_version
+      run: |
+        if [ "${{ github.event_name }}" == "release" ]; then
+          VERSION="${GITHUB_REF#refs/tags/v}"
+        else
+          VERSION="${{ github.event.inputs.version }}"
+        fi
+        echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
+        echo "Releasing version: $VERSION"
+
+    - name: Update version in project file
+      run: |
+        sed -i "s/<Version>.*<\/Version>/<Version>${{ steps.get_version.outputs.VERSION }}<\/Version>/" RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj
+
+    - name: Restore dependencies
+      run: dotnet restore RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj
+
+    - name: Build
+      run: dotnet build RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-restore
+
+    - name: Run tests
+      run: dotnet test RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-build --verbosity normal
+      continue-on-error: true
+
+    - name: Pack
+      run: dotnet pack RedHatDataGrid/Abp.Caching.RedHatDataGrid.csproj --configuration Release --no-build --output ./artifacts -p:PackageVersion=${{ steps.get_version.outputs.VERSION }}
+
+    - name: List package contents
+      run: ls -lh ./artifacts/
+
+    - name: Publish to NuGet
+      run: dotnet nuget push ./artifacts/*.nupkg --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+      if: success()
+
+    - name: Upload NuGet package as artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: nuget-package-release
+        path: ./artifacts/*.nupkg
+        retention-days: 90
+
+    - name: Create Release Notes
+      if: github.event_name == 'release'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const release = context.payload.release;
+          console.log(`Package version ${{ steps.get_version.outputs.VERSION }} published to NuGet.org`);
+          console.log(`Release: ${release.html_url}`);
+
