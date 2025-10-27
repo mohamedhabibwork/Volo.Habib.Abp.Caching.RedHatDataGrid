@@ -48,7 +48,7 @@
 
   <ItemGroup>
     <!-- ABP Framework Dependencies -->
-    <PackageReference Include="Volo.Abp.Caching" Version="8.3.*" />
+    <PackageReference Include="Volo.Abp.Caching" Version="9.3.6" />
     
     <!-- HTTP and Resilience -->
     <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="8.0.*" />
